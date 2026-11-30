@@ -10,8 +10,14 @@ body {
 }
 
 /* Heading Typography */
-h1, h2, h3 {
+h1 {
     font-family: Georgia, serif;
+    font-size: clamp(1.6rem, 4vw, 2rem);
+}
+
+h2, h3 {
+    font-family: Georgia, serif;
+    color: #1e3a5f;
 }
 
 /* Header */
@@ -57,10 +63,6 @@ main {
     padding: 20px;
 }
 
-h2, h3 {
-    color: #1e3a5f;
-}
-
 /* Header and Footer Links */
 header a,
 header a:visited,
@@ -99,10 +101,6 @@ img {
     main {
         margin: 15px auto;
         padding: 15px;
-    }
-
-    h1 {
-        font-size: 1.6rem;
     }
 
     nav a {
