@@ -1,26 +1,19 @@
 document.addEventListener("DOMContentLoaded", async () => {
-    // Load the shared header and footer components.
-    const components = [
-        {
-            selector: "header",
-            file: "components/header.html"
-        },
-        {
-            selector: "footer",
-            file: "components/footer.html"
-        }
-    ];
+    // Find all shared component include placeholders.
+    const includes = document.querySelectorAll("[data-include]");
 
-    for (const component of components) {
+    // Load and replace each placeholder with its shared component.
+    for (const include of includes) {
+        const file = include.getAttribute("data-include");
+
         try {
-            const response = await fetch(component.file);
+            const response = await fetch(file);
 
             if (!response.ok) {
-                throw new Error(`Unable to load ${component.file}`);
+                throw new Error(`Unable to load ${file}`);
             }
 
-            document.querySelector(component.selector).innerHTML =
-                await response.text();
+            include.outerHTML = await response.text();
 
         } catch (error) {
             console.error(error);
