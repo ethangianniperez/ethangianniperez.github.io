@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 
 import authRoutes from "./routes/authRoutes.js";
+import tasksRoutes from "./routes/tasksRoutes.js";
 import { connectDB } from "./config/db.js";
 import rateLimiter from "./middleware/rateLimiter.js";
 import protect from "./middleware/authMiddleware.js";
@@ -22,6 +23,9 @@ app.use(rateLimiter);
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Task routes
+app.use("/api/tasks", tasksRoutes);
 
 // Protected dashboard route
 app.get("/api/dashboard", protect, (req, res) => {

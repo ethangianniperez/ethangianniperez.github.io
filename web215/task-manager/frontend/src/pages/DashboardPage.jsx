@@ -4,13 +4,14 @@ import axios from "axios";
 
 const DashboardPage = () => {
   const [username, setUsername] = useState("");
+  const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
 
   useEffect(() => {
-    const verifyLogin = async () => {
+    const loadDashboard = async () => {
       const token = sessionStorage.getItem("token");
 
       if (!token) {
@@ -18,17 +19,29 @@ const DashboardPage = () => {
         return;
       }
 
+      const apiURL =
+        import.meta.env.VITE_API_URL || "http://localhost:5001/api";
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      };
+
       try {
         const response = await axios.get(
-          `${import.meta.env.VITE_API_URL || "http://localhost:5001/api"}/dashboard`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
+          `${apiURL}/dashboard`,
+          config
         );
 
         setUsername(response.data.username);
+
+        const tasksResponse = await axios.get(
+          `${apiURL}/tasks`,
+          config
+        );
+
+        setTasks(tasksResponse.data);
         setLoading(false);
       } catch (err) {
         if (err.response?.status === 401) {
@@ -42,7 +55,7 @@ const DashboardPage = () => {
       }
     };
 
-    verifyLogin();
+    loadDashboard();
   }, [navigate]);
 
   const handleLogout = () => {
@@ -54,7 +67,7 @@ const DashboardPage = () => {
   if (loading) {
     return (
       <main className="text-center p-12">
-        <p role="status">Verifying your login...</p>
+        <p role="status">Loading your tasks...</p>
       </main>
     );
   }
@@ -96,17 +109,48 @@ const DashboardPage = () => {
             </h2>
 
             <p className="text-slate-700 mb-8">
-              You have successfully logged into Task Manager.
+              View and manage your assigned tasks below.
             </p>
 
             <section className="bg-white p-8 rounded-xl shadow-md">
               <h3 className="text-2xl font-bold text-blue-900 mb-4">
-                My Tasks
+                My Tasks ({tasks.length})
               </h3>
 
-              <p className="text-slate-700">
-                Task management functionality is coming soon.
-              </p>
+              {tasks.length === 0 ? (
+                <p className="text-slate-700">
+                  You do not have any assigned tasks yet.
+                </p>
+              ) : (
+                <ul className="space-y-4">
+                  {tasks.map((task) => (
+                    <li
+                      key={task._id}
+                      className="border border-slate-300 rounded-lg p-5 bg-slate-50"
+                    >
+                      <div className="flex flex-wrap justify-between items-center gap-3 mb-2">
+                        <h4 className="text-xl font-bold text-blue-900">
+                          {task.title}
+                        </h4>
+
+                        <span
+                          className={`px-3 py-1 rounded-full text-sm font-semibold ${
+                            task.completed
+                              ? "bg-green-100 text-green-800"
+                              : "bg-amber-100 text-amber-900"
+                          }`}
+                        >
+                          {task.completed ? "Complete" : "Incomplete"}
+                        </span>
+                      </div>
+
+                      <p className="text-slate-700">
+                        {task.description}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           </>
         )}
