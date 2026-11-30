@@ -14,3 +14,31 @@ export async function getAllTasks(req, res) {
     });
   }
 }
+
+export async function createTask(req, res) {
+  try {
+    const { title, description } = req.body;
+
+    if (!title || !description) {
+      return res.status(400).json({
+        message: "Title and description are required",
+      });
+    }
+
+    const newTask = new Task({
+      title,
+      description,
+      completed: false,
+      assignedUsers: [req.user._id],
+    });
+
+    const savedTask = await newTask.save();
+
+    res.status(201).json(savedTask);
+  } catch (error) {
+    console.error("Error in createTask:", error);
+    res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+}

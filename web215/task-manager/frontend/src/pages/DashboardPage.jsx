@@ -8,7 +8,16 @@ const DashboardPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [creating, setCreating] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [success, setSuccess] = useState("");
+
   const navigate = useNavigate();
+
+  const apiURL =
+    import.meta.env.VITE_API_URL || "http://localhost:5001/api";
 
   useEffect(() => {
     const loadDashboard = async () => {
@@ -18,9 +27,6 @@ const DashboardPage = () => {
         navigate("/login", { replace: true });
         return;
       }
-
-      const apiURL =
-        import.meta.env.VITE_API_URL || "http://localhost:5001/api";
 
       const config = {
         headers: {
@@ -56,7 +62,65 @@ const DashboardPage = () => {
     };
 
     loadDashboard();
-  }, [navigate]);
+  }, [navigate, apiURL]);
+
+  const handleCreateTask = async (event) => {
+    event.preventDefault();
+
+    setFormError("");
+    setSuccess("");
+
+    if (!title.trim() || !description.trim()) {
+      setFormError("Please enter a title and description.");
+      return;
+    }
+
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login", { replace: true });
+      return;
+    }
+
+    setCreating(true);
+
+    try {
+      const response = await axios.post(
+        `${apiURL}/tasks`,
+        {
+          title: title.trim(),
+          description: description.trim(),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setTasks((previousTasks) => [
+        response.data,
+        ...previousTasks,
+      ]);
+
+      setTitle("");
+      setDescription("");
+      setSuccess("Task created successfully!");
+    } catch (err) {
+      if (err.response?.status === 401) {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("username");
+        navigate("/login", { replace: true });
+      } else {
+        setFormError(
+          err.response?.data?.message ||
+            "Unable to create task. Please try again."
+        );
+      }
+    } finally {
+      setCreating(false);
+    }
+  };
 
   const handleLogout = () => {
     sessionStorage.removeItem("token");
@@ -109,8 +173,82 @@ const DashboardPage = () => {
             </h2>
 
             <p className="text-slate-700 mb-8">
-              View and manage your assigned tasks below.
+              Create, view, and manage your assigned tasks below.
             </p>
+
+            <section className="bg-white p-8 rounded-xl shadow-md mb-8">
+              <h3 className="text-2xl font-bold text-blue-900 mb-4">
+                Create a New Task
+              </h3>
+
+              {formError && (
+                <p
+                  role="alert"
+                  className="bg-red-100 text-red-800 p-4 rounded mb-4"
+                >
+                  {formError}
+                </p>
+              )}
+
+              {success && (
+                <p
+                  role="status"
+                  className="bg-green-100 text-green-800 p-4 rounded mb-4"
+                >
+                  {success}
+                </p>
+              )}
+
+              <form onSubmit={handleCreateTask} className="space-y-4">
+                <div>
+                  <label
+                    htmlFor="taskTitle"
+                    className="block font-semibold text-slate-800 mb-2"
+                  >
+                    Task Title
+                  </label>
+
+                  <input
+                    id="taskTitle"
+                    type="text"
+                    value={title}
+                    onChange={(event) => setTitle(event.target.value)}
+                    placeholder="Enter a task title"
+                    className="w-full border border-slate-400 rounded-lg p-3 bg-white text-slate-900"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="taskDescription"
+                    className="block font-semibold text-slate-800 mb-2"
+                  >
+                    Task Description
+                  </label>
+
+                  <textarea
+                    id="taskDescription"
+                    value={description}
+                    onChange={(event) =>
+                      setDescription(event.target.value)
+                    }
+                    placeholder="Enter a task description"
+                    rows={4}
+                    className="w-full border border-slate-400 rounded-lg p-3 bg-white text-slate-900"
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={creating}
+                  className="bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 disabled:opacity-60"
+                >
+                  {creating ? "Creating Task..." : "Create Task"}
+                </button>
+              </form>
+            </section>
 
             <section className="bg-white p-8 rounded-xl shadow-md">
               <h3 className="text-2xl font-bold text-blue-900 mb-4">
