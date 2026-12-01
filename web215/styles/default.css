@@ -108,3 +108,58 @@ img {
         margin: 5px;
     }
 }
+
+
+/* Introduction Page Display Name */
+h6 {
+    font-family: Georgia, serif;
+    font-size: clamp(0.85rem, 3.5vw, 1.8rem);
+    color: #1e3a5f;
+    text-align: center;
+    white-space: nowrap;
+    margin: 20px 0;
+}
+
+/* Introduction Photograph */
+figure {
+    text-align: center;
+    margin: 20px auto;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+/* Photograph Caption */
+figcaption {
+    font-style: italic;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+/* Background and Course Lists */
+main li {
+    margin-bottom: 10px;
+}
+
+main ol {
+    margin-top: 10px;
+    padding-left: 30px;
+}
+
+/* Introduction Quote */
+blockquote {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: #1e3a5f;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+blockquote cite {
+    display: block;
+    margin-top: 10px;
+}
