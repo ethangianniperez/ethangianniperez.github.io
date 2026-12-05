@@ -19,24 +19,4 @@ document.addEventListener("DOMContentLoaded", async () => {
             console.error(error);
         }
     }
-
-    // Configure the HTML validator for the current page.
-    const htmlValidator = document.getElementById("html-validator");
-
-    if (htmlValidator) {
-        htmlValidator.href =
-            "https://validator.w3.org/nu/?doc=" +
-            encodeURIComponent(window.location.href);
-    }
-
-    // Configure the CSS validator for the shared stylesheet.
-    const cssValidator = document.getElementById("css-validator");
-
-    if (cssValidator) {
-        cssValidator.href =
-            "https://jigsaw.w3.org/css-validator/validator?uri=" +
-            encodeURIComponent(
-                new URL("styles/default.css", window.location.href).href
-            );
-    }
 });
