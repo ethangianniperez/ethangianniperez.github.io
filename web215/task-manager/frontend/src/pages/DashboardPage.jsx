@@ -10,7 +10,9 @@ const DashboardPage = () => {
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [creating, setCreating] = useState(false);
+  const [completed, setCompleted] = useState(false);
+  const [editingId, setEditingId] = useState(null);
+  const [saving, setSaving] = useState(false);
   const [formError, setFormError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -64,7 +66,45 @@ const DashboardPage = () => {
     loadDashboard();
   }, [navigate, apiURL]);
 
-  const handleCreateTask = async (event) => {
+  const handleLogout = () => {
+    sessionStorage.removeItem("token");
+    sessionStorage.removeItem("username");
+    navigate("/login", { replace: true });
+  };
+
+  const getAuthConfig = () => {
+    const token = sessionStorage.getItem("token");
+
+    if (!token) {
+      handleLogout();
+      return null;
+    }
+
+    return {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+  };
+
+  const handleRequestError = (err, fallbackMessage) => {
+    if (err.response?.status === 401) {
+      handleLogout();
+    } else {
+      setFormError(
+        err.response?.data?.message || fallbackMessage
+      );
+    }
+  };
+
+  const resetForm = () => {
+    setTitle("");
+    setDescription("");
+    setCompleted(false);
+    setEditingId(null);
+  };
+
+  const handleSaveTask = async (event) => {
     event.preventDefault();
 
     setFormError("");
@@ -75,57 +115,171 @@ const DashboardPage = () => {
       return;
     }
 
-    const token = sessionStorage.getItem("token");
+    const config = getAuthConfig();
 
-    if (!token) {
-      navigate("/login", { replace: true });
-      return;
-    }
+    if (!config) return;
 
-    setCreating(true);
+    setSaving(true);
 
     try {
-      const response = await axios.post(
-        `${apiURL}/tasks`,
-        {
-          title: title.trim(),
-          description: description.trim(),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
+      if (editingId) {
+        const response = await axios.put(
+          `${apiURL}/tasks/${editingId}`,
+          {
+            title: title.trim(),
+            description: description.trim(),
+            completed,
           },
-        }
-      );
-
-      setTasks((previousTasks) => [
-        response.data,
-        ...previousTasks,
-      ]);
-
-      setTitle("");
-      setDescription("");
-      setSuccess("Task created successfully!");
-    } catch (err) {
-      if (err.response?.status === 401) {
-        sessionStorage.removeItem("token");
-        sessionStorage.removeItem("username");
-        navigate("/login", { replace: true });
-      } else {
-        setFormError(
-          err.response?.data?.message ||
-            "Unable to create task. Please try again."
+          config
         );
+
+        setTasks((previousTasks) =>
+          previousTasks.map((task) =>
+            task._id === editingId ? response.data : task
+          )
+        );
+
+        setSuccess("Task updated successfully!");
+      } else {
+        const response = await axios.post(
+          `${apiURL}/tasks`,
+          {
+            title: title.trim(),
+            description: description.trim(),
+          },
+          config
+        );
+
+        setTasks((previousTasks) => [
+          response.data,
+          ...previousTasks,
+        ]);
+
+        setSuccess("Task created successfully!");
       }
+
+      resetForm();
+    } catch (err) {
+      handleRequestError(
+        err,
+        "Unable to save task. Please try again."
+      );
     } finally {
-      setCreating(false);
+      setSaving(false);
     }
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("username");
-    navigate("/login", { replace: true });
+  const handleEditTask = (task) => {
+    setEditingId(task._id);
+    setTitle(task.title);
+    setDescription(task.description);
+    setCompleted(task.completed);
+    setFormError("");
+    setSuccess("");
+
+    document.getElementById("taskTitle")?.focus();
+
+    document.getElementById("taskForm")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleCancelEdit = () => {
+    resetForm();
+    setFormError("");
+    setSuccess("");
+  };
+
+  const handleToggleComplete = async (task) => {
+    setFormError("");
+    setSuccess("");
+
+    const config = getAuthConfig();
+
+    if (!config) return;
+
+    setSaving(true);
+
+    try {
+      const response = await axios.put(
+        `${apiURL}/tasks/${task._id}`,
+        {
+          title: task.title,
+          description: task.description,
+          completed: !task.completed,
+        },
+        config
+      );
+
+      setTasks((previousTasks) =>
+        previousTasks.map((currentTask) =>
+          currentTask._id === task._id
+            ? response.data
+            : currentTask
+        )
+      );
+
+      if (editingId === task._id) {
+        setCompleted(response.data.completed);
+      }
+
+      setSuccess(
+        response.data.completed
+          ? "Task marked as complete!"
+          : "Task marked as incomplete!"
+      );
+    } catch (err) {
+      handleRequestError(
+        err,
+        "Unable to update task status."
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDeleteTask = async (task) => {
+    const confirmed = window.confirm(
+      `Are you sure you want to delete "${task.title}"?`
+    );
+
+    if (!confirmed) return;
+
+    setFormError("");
+    setSuccess("");
+
+    const config = getAuthConfig();
+
+    if (!config) return;
+
+    setSaving(true);
+
+    try {
+      await axios.delete(
+        `${apiURL}/tasks/${task._id}`,
+        config
+      );
+
+      setTasks((previousTasks) =>
+        previousTasks.filter(
+          (currentTask) => currentTask._id !== task._id
+        )
+      );
+
+      if (editingId === task._id) {
+        resetForm();
+      }
+
+      setSuccess("Task deleted successfully!");
+    } catch (err) {
+      handleRequestError(
+        err,
+        "Unable to delete task. Please try again."
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (loading) {
@@ -143,7 +297,7 @@ const DashboardPage = () => {
           Task Manager
         </h1>
 
-        <nav className="flex justify-center items-center gap-6 mt-4">
+        <nav className="flex flex-wrap justify-center items-center gap-6 mt-4">
           <Link to="/" className="underline">
             Home
           </Link>
@@ -163,7 +317,10 @@ const DashboardPage = () => {
 
       <main className="max-w-4xl mx-auto px-6 py-12">
         {error ? (
-          <p role="alert" className="bg-red-100 text-red-800 p-4 rounded">
+          <p
+            role="alert"
+            className="bg-red-100 text-red-800 p-4 rounded"
+          >
             {error}
           </p>
         ) : (
@@ -173,33 +330,39 @@ const DashboardPage = () => {
             </h2>
 
             <p className="text-slate-700 mb-8">
-              Create, view, and manage your assigned tasks below.
+              Create, view, edit, and manage your assigned tasks below.
             </p>
 
-            <section className="bg-white p-8 rounded-xl shadow-md mb-8">
+            {formError && (
+              <p
+                role="alert"
+                className="bg-red-100 text-red-800 p-4 rounded mb-4"
+              >
+                {formError}
+              </p>
+            )}
+
+            {success && (
+              <p
+                role="status"
+                className="bg-green-100 text-green-800 p-4 rounded mb-4"
+              >
+                {success}
+              </p>
+            )}
+
+            <section
+              id="taskForm"
+              className="bg-white p-8 rounded-xl shadow-md mb-8"
+            >
               <h3 className="text-2xl font-bold text-blue-900 mb-4">
-                Create a New Task
+                {editingId ? "Edit Task" : "Create a New Task"}
               </h3>
 
-              {formError && (
-                <p
-                  role="alert"
-                  className="bg-red-100 text-red-800 p-4 rounded mb-4"
-                >
-                  {formError}
-                </p>
-              )}
-
-              {success && (
-                <p
-                  role="status"
-                  className="bg-green-100 text-green-800 p-4 rounded mb-4"
-                >
-                  {success}
-                </p>
-              )}
-
-              <form onSubmit={handleCreateTask} className="space-y-4">
+              <form
+                onSubmit={handleSaveTask}
+                className="space-y-4"
+              >
                 <div>
                   <label
                     htmlFor="taskTitle"
@@ -212,9 +375,12 @@ const DashboardPage = () => {
                     id="taskTitle"
                     type="text"
                     value={title}
-                    onChange={(event) => setTitle(event.target.value)}
+                    onChange={(event) =>
+                      setTitle(event.target.value)
+                    }
                     placeholder="Enter a task title"
                     className="w-full border border-slate-400 rounded-lg p-3 bg-white text-slate-900"
+                    disabled={saving}
                     required
                   />
                 </div>
@@ -236,17 +402,57 @@ const DashboardPage = () => {
                     placeholder="Enter a task description"
                     rows={4}
                     className="w-full border border-slate-400 rounded-lg p-3 bg-white text-slate-900"
+                    disabled={saving}
                     required
                   />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={creating}
-                  className="bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 disabled:opacity-60"
-                >
-                  {creating ? "Creating Task..." : "Create Task"}
-                </button>
+                {editingId && (
+                  <div className="flex items-center gap-3">
+                    <input
+                      id="taskCompleted"
+                      type="checkbox"
+                      checked={completed}
+                      onChange={(event) =>
+                        setCompleted(event.target.checked)
+                      }
+                      disabled={saving}
+                      className="w-5 h-5"
+                    />
+
+                    <label
+                      htmlFor="taskCompleted"
+                      className="font-semibold text-slate-800"
+                    >
+                      Mark task as complete
+                    </label>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="submit"
+                    disabled={saving}
+                    className="bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 disabled:opacity-60"
+                  >
+                    {saving
+                      ? "Processing..."
+                      : editingId
+                        ? "Save Changes"
+                        : "Create Task"}
+                  </button>
+
+                  {editingId && (
+                    <button
+                      type="button"
+                      onClick={handleCancelEdit}
+                      disabled={saving}
+                      className="bg-slate-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-slate-700 disabled:opacity-60"
+                    >
+                      Cancel Edit
+                    </button>
+                  )}
+                </div>
               </form>
             </section>
 
@@ -278,13 +484,48 @@ const DashboardPage = () => {
                               : "bg-amber-100 text-amber-900"
                           }`}
                         >
-                          {task.completed ? "Complete" : "Incomplete"}
+                          {task.completed
+                            ? "Complete"
+                            : "Incomplete"}
                         </span>
                       </div>
 
-                      <p className="text-slate-700">
+                      <p className="text-slate-700 whitespace-pre-wrap">
                         {task.description}
                       </p>
+
+                      <div className="flex flex-wrap gap-3 mt-4">
+                        <button
+                          type="button"
+                          onClick={() => handleEditTask(task)}
+                          disabled={saving}
+                          className="bg-blue-900 text-white px-4 py-2 rounded-lg hover:bg-blue-800 disabled:opacity-60"
+                        >
+                          Edit
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleToggleComplete(task)
+                          }
+                          disabled={saving}
+                          className="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-800 disabled:opacity-60"
+                        >
+                          {task.completed
+                            ? "Mark Incomplete"
+                            : "Mark Complete"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteTask(task)}
+                          disabled={saving}
+                          className="bg-red-700 text-white px-4 py-2 rounded-lg hover:bg-red-800 disabled:opacity-60"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </li>
                   ))}
                 </ul>
