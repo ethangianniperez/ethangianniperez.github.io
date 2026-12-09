@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 120 120">
     <circle cx="60" cy="60" r="55" fill="#1D428A" stroke="#F58426" stroke-width="5"></circle>
     <text x="60" y="76" font-family="Georgia, serif" font-size="48" font-weight="bold" text-anchor="middle" fill="#F58426">EP</text>
 </svg>

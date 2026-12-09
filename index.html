@@ -10,146 +10,128 @@
 
     <style>
         :root {
-            --knicks-blue: #1D428A;
-            --knicks-orange: #F58426;
-            --cream: #F5F1E8;
-            --dark-gray: #2B2B2B;
-        }
+    --knicks-blue: #1D428A;
+    --knicks-orange: #F58426;
+    --cream: #F5F1E8;
+    --dark-gray: #2B2B2B;
+}
 
-        * {
-            box-sizing: border-box;
-        }
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 900px;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background-color: var(--cream);
-            color: var(--dark-gray);
-            line-height: 1.6;
-            margin: 0 auto;
-            max-width: 900px;
-        }
+header,
+main,
+footer {
+    box-sizing: border-box;
+    padding: 1.25rem;
+}
 
-        header,
-        main,
-        footer {
-            padding: 1.25rem;
-        }
+header {
+    background-color: var(--knicks-blue);
+    color: var(--cream);
+    text-align: center;
+}
 
-        header {
-            background-color: var(--knicks-blue);
-            color: var(--cream);
-            text-align: center;
-        }
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    margin-bottom: 0.5rem;
+}
 
-        h1,
-        h2,
-        h3 {
-            font-family: Georgia, serif;
-        }
+h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.3rem, 3vw, 1.5rem);
+    margin-bottom: 1rem;
+    color: var(--knicks-blue);
+}
 
-        h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
-        }
+h3 {
+    font-family: Georgia, serif;
+    color: inherit;
+}
 
-        h2 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--knicks-blue);
-        }
+header img {
+    width: 80px;
+    height: 80px;
+}
 
-        h3 {
-            color: var(--knicks-blue);
-        }
+header nav ul {
+    text-align: left;
+    max-width: 300px;
+    margin: 1rem auto;
+}
 
-        header img {
-            width: 80px;
-            height: 80px;
-        }
+header nav a,
+header nav a:visited {
+    color: var(--cream);
+}
 
-        header h3 {
-            color: var(--cream);
-        }
+header nav a:hover {
+    color: var(--knicks-orange);
+}
 
-        header nav ul {
-            text-align: left;
-            max-width: 300px;
-            margin: 1rem auto;
-        }
+main {
+    background-color: var(--cream);
+}
 
-        header nav a,
-        header nav a:visited {
-            color: var(--cream);
-        }
+main p {
+    margin-bottom: 1rem;
+}
 
-        header nav a:hover {
-            color: var(--knicks-orange);
-        }
+ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
 
-        main {
-            background-color: var(--cream);
-        }
+li {
+    margin-bottom: 0.75rem;
+}
 
-        main p {
-            margin-bottom: 1rem;
-        }
+a,
+a:visited {
+    color: var(--knicks-blue);
+    font-weight: bold;
+}
 
-        ul {
-            padding-left: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
+a:hover {
+    color: var(--dark-gray);
+    text-decoration: underline;
+}
 
-        li {
-            margin-bottom: 0.75rem;
-        }
+a:focus-visible {
+    outline: 3px solid var(--knicks-orange);
+    outline-offset: 3px;
+}
 
-        a,
-        a:visited {
-            color: var(--knicks-blue);
-            font-weight: bold;
-        }
+footer {
+    background-color: var(--knicks-blue);
+    color: var(--cream);
+    text-align: center;
+    font-size: 0.9rem;
+}
 
-        a:hover {
-            color: var(--dark-gray);
-            text-decoration: underline;
-        }
+footer p {
+    margin-bottom: 0.4rem;
+}
 
-        a:focus-visible {
-            outline: 3px solid var(--knicks-orange);
-            outline-offset: 3px;
-        }
+@media screen and (max-width: 600px) {
+    header,
+    main,
+    footer {
+        padding: 1rem;
+    }
 
-        footer {
-            background-color: var(--knicks-blue);
-            color: var(--cream);
-            text-align: center;
-            font-size: 0.9rem;
-        }
-
-        footer p {
-            margin-bottom: 0.4rem;
-        }
-
-        @media screen and (max-width: 600px) {
-            header,
-            main,
-            footer {
-                padding: 1rem;
-            }
-
-            h1 {
-                font-size: 1.4rem;
-            }
-
-            h2 {
-                font-size: 1.3rem;
-            }
-
-            header img {
-                width: 60px;
-                height: 60px;
-            }
-        }
+    header img {
+        width: 60px;
+        height: 60px;
+    }
+}
     </style>
 
     <script
