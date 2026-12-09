@@ -1,198 +1,198 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ethan Perez | Home</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ethan Perez's Personal Website | Home</title>
+
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
     <style>
-      .selected * a {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+        :root {
+            --knicks-blue: #1D428A;
+            --knicks-orange: #F58426;
+            --cream: #F5F1E8;
+            --dark-gray: #2B2B2B;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
 
-:root {
-    --knicks-blue: #1D428A;
-    --knicks-orange: #F58426;
-    --cream: #F5F1E8;
-    --dark-gray: #2B2B2B;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 900px;
+        }
 
+        header,
+        main,
+        footer {
+            padding: 1.25rem;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: var(--cream);
-    color: var(--dark-gray);
-    line-height: 1.6;
-}
+        header {
+            background-color: var(--knicks-blue);
+            /* White text provides contrast against the dark blue background. */
+            color: var(--cream);
+            text-align: center;
+        }
 
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, serif;
+        }
 
-header,
-main,
-footer {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 1.25rem;
-}
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
 
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--knicks-blue);
+        }
 
-header {
-    background-color: var(--knicks-blue);
-    color: white;
-}
+        h3 {
+            color: var(--knicks-blue);
+        }
 
-h1 {
-    font-size: 1.8rem;
-    margin-bottom: 0.5rem;
-    color: white;
-}
+        header img {
+            width: 80px;
+            height: 80px;
+        }
 
-header nav a {
-    color: var(--knicks-orange);
-    text-decoration: none;
-    margin-right: 0.75rem;
-    font-weight: bold;
-}
+        main {
+            /* White provides a clean, readable background for the main content. */
+            background-color: var(--cream);
+        }
 
-header nav a:hover {
-    text-decoration: underline;
-}
+        main p {
+            margin-bottom: 1rem;
+        }
 
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
 
-main {
-    background-color: #ffffff;
-}
+        li {
+            margin-bottom: 0.75rem;
+        }
 
-h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
-    color: var(--knicks-blue);
-}
+        a,
+        a:visited {
+            color: var(--knicks-blue);
+            font-weight: bold;
+        }
 
-main p {
-    margin-bottom: 1rem;
-}
+        a:hover {
+            color: var(--dark-gray);
+            text-decoration: underline;
+        }
 
+        a:focus-visible {
+            outline: 3px solid var(--knicks-orange);
+            outline-offset: 3px;
+        }
 
-ul,
-ol {
-    margin-left: 1.5rem;
-    margin-bottom: 1.5rem;
-}
+        footer {
+            background-color: var(--knicks-blue);
+            /* White text provides readable contrast against the blue footer. */
+            color: var(--cream);
+            text-align: center;
+            font-size: 0.9rem;
+        }
 
-li {
-    margin-bottom: 0.75rem;
-}
+        footer p {
+            margin-bottom: 0.4rem;
+        }
 
+        @media screen and (max-width: 600px) {
+            header,
+            main,
+            footer {
+                padding: 1rem;
+            }
 
-figure {
-    margin: 1.5rem 0;
-    text-align: center;
-}
+            h1 {
+                font-size: 1.4rem;
+            }
 
-figure img {
-    max-width: 240px;
-    height: auto;
-    border-radius: 4px;
-}
+            h2 {
+                font-size: 1.3rem;
+            }
 
-figcaption {
-    font-size: 0.9rem;
-    color: #555555;
-    margin-top: 0.4rem;
-}
-
-
-footer {
-    background-color: var(--knicks-blue);
-    color: white;
-    text-align: center;
-    font-size: 0.9rem;
-}
-
-footer nav {
-    margin-bottom: 0.75rem;
-}
-
-footer nav a {
-    color: var(--knicks-orange);
-    text-decoration: none;
-    margin: 0 0.4rem;
-}
-
-footer nav a:hover {
-    text-decoration: underline;
-}
-
-footer p {
-    margin-bottom: 0.4rem;
-}
-
-
-a {
-    color: var(--knicks-blue);
-}
-
-a:hover {
-    text-decoration: underline;
-}
-
-.white-circle {
-        position: fixed;
-        bottom: 2px;
-        left: 2px;
-        background-color: white;
-        color: white;
-        border-radius: 50%;
-        width: 105px;
-        height: 105px;
-        text-align: center;
-}
+            header img {
+                width: 60px;
+                height: 60px;
+            }
+        }
     </style>
-    <script
-      src="https://lint.page/kit/67ff88.js"
-      crossorigin="anonymous"
-    ></script>
-  </head>
-  <body>
-    <header>
-      <h1>Ethan Perez | Home</h1>
-    </header>
-    <main>
-      <h2>Home</h2>
-      <p>
-        Welcome to my personal website! Here you can find information about my
-        projects, skills, and interests, as well as links to my college course
-        pages.
-      </p>
-      <h3>College Course Pages</h3>
 
-      <ul>
-          <li>
-              <a href="web115/">WEB115 Course Page</a>
-          </li>
-          <li>
-              <a href="web250/">WEB250 Course Page</a>
-          </li>
-          <li>
-              <a href="web140/">HTML, CSS &amp; JavaScript Webpage</a>
-          </li>
-          <li>
-              <a href="web215/">WEB215 Course Page</a>
-          </li>
-      </ul>
-      
+    <script
+        src="https://lint.page/kit/67ff88.js"
+        crossorigin="anonymous">
+    </script>
+</head>
+
+<body>
+    <header>
+        <h1>Ethan Perez's Personal Website</h1>
+        <img src="images/logo.svg" alt="Ethan Perez personal logo">
+        <p><em>Exploring Technology, Creativity, and Innovation</em></p>
+    </header>
+
+    <main>
+        <h2>Home</h2>
+
+        <p>
+            Welcome to my personal website! Here you can find information
+            about my projects, skills, and interests, as well as links
+            to my college course pages.
+        </p>
+
+        <h3>College Course Pages</h3>
+
+        <nav aria-label="College Course Pages">
+            <ul>
+                <li>
+                    <a href="web115/">WEB115 Course Page</a>
+                </li>
+                <li>
+                    <a href="web250/">WEB250 Course Page</a>
+                </li>
+                <li>
+                    <a href="web140/">WEB140 Course Page</a>
+                </li>
+                <li>
+                    <a href="web215/">WEB215 Course Page</a>
+                </li>
+            </ul>
+        </nav>
+
         <h3>About Me</h3>
-      <p>
-        My name is Ethan Perez, and I am a web development student. I love programming and everything computer related. Some of my hobbies are sports, video games, and cars.
-      </p>
-      <!-- This white circle is for visibility of the accumulus validator icon -->
-      <div class="white-circle"></div>
+
+        <p>
+            My name is Ethan Perez, and I am a web development student.
+            I love programming and everything computer related.
+            Some of my hobbies are sports, video games, and cars.
+        </p>
     </main>
+
     <footer>
-      <p>&copy; Ethan Perez 2026</p>
+        <p>&copy; Ethan Perez 2026</p>
     </footer>
-    <script src="https://divonbriesen.github.io/teaching/tools/standards-check.js" defer></script>
-  </body>
+
+    <script
+        src="https://divonbriesen.github.io/teaching/tools/standards-check.js"
+        defer>
+    </script>
+</body>
 </html>
