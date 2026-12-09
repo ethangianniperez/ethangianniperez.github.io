@@ -37,7 +37,6 @@
 
         header {
             background-color: var(--knicks-blue);
-            /* White text provides contrast against the dark blue background. */
             color: var(--cream);
             text-align: center;
         }
@@ -68,8 +67,26 @@
             height: 80px;
         }
 
+        header h3 {
+            color: var(--cream);
+        }
+
+        header nav ul {
+            text-align: left;
+            max-width: 300px;
+            margin: 1rem auto;
+        }
+
+        header nav a,
+        header nav a:visited {
+            color: var(--cream);
+        }
+
+        header nav a:hover {
+            color: var(--knicks-orange);
+        }
+
         main {
-            /* White provides a clean, readable background for the main content. */
             background-color: var(--cream);
         }
 
@@ -104,7 +121,6 @@
 
         footer {
             background-color: var(--knicks-blue);
-            /* White text provides readable contrast against the blue footer. */
             color: var(--cream);
             text-align: center;
             font-size: 0.9rem;
@@ -145,18 +161,10 @@
 <body>
     <header>
         <h1>Ethan Perez's Personal Website</h1>
+
         <img src="images/logo.svg" alt="Ethan Perez personal logo">
+
         <p><em>Exploring Technology, Creativity, and Innovation</em></p>
-    </header>
-
-    <main>
-        <h2>Home</h2>
-
-        <p>
-            Welcome to my personal website! Here you can find information
-            about my projects, skills, and interests, as well as links
-            to my college course pages.
-        </p>
 
         <h3>College Course Pages</h3>
 
@@ -176,6 +184,16 @@
                 </li>
             </ul>
         </nav>
+    </header>
+
+    <main>
+        <h2>Home</h2>
+
+        <p>
+            Welcome to my personal website! Here you can find information
+            about my projects, skills, and interests, as well as links
+            to my college course pages.
+        </p>
 
         <h3>About Me</h3>
 
